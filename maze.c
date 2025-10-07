@@ -37,8 +37,7 @@ Point dequeue()
 }
 
 // BFS Algorithm
-int bfs(Point start, Point end)
- {
+int bfs(Point start, Point end) {
     enqueue(start);
     visited[start.x][start.y] = 1;
     parent[start.x][start.y].x = -1;
@@ -86,9 +85,12 @@ void print_path(Point start, Point end) {
     for (int i = len - 1; i >= 0; i--)
         maze[path[i].x][path[i].y] = 2;  // mark path as 2
 
-    printf("\nSolved Maze (2 = path):\n");
+    printf("\nSolved Maze (* = path):\n");
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
+            if(maze[i][j]==2)
+            printf("* ");
+            else
             printf("%d ", maze[i][j]);
         }
         printf("\n");
